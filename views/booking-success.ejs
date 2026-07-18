@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Struk Pemesanan - PadelAce</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .invoice-card { border-top: 5px solid #198754; }
+        @media print { .no-print { display: none; } }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="card shadow-lg p-4 invoice-card">
+                    <div class="text-center mb-4">
+                        <h2 class="text-success fw-bold">PadelAce</h2>
+                        <p class="text-muted">Bukti Pemesanan Lapangan</p>
+                    </div>
+
+                    <div class="alert alert-success text-center">
+                        <strong>Booking Berhasil!</strong>
+                    </div>
+
+                    <div class="card-body">
+                        <p class="text-muted small mb-0">Nama Pemesan:</p>
+                        <h5 class="mb-3"><%= nama_pemesan %></h5>
+                        
+                        <div class="bg-light p-3 rounded mb-3 text-dark small">
+                            <div class="d-flex justify-content-between"><span>Paket/Lapangan:</span> <strong><%= paket_padel %></strong></div>
+                            <div class="d-flex justify-content-between"><span>Hari:</span> <strong><%= hari %></strong></div>
+                            <div class="d-flex justify-content-between"><span>Tanggal:</span> <strong><%= tanggal_lengkap %></strong></div>
+                            <div class="d-flex justify-content-between"><span>Jam:</span> <strong><%= jam_mulai %> WIB</strong></div>
+                            <div class="d-flex justify-content-between"><span>Durasi:</span> <strong><%= durasi %> Jam</strong></div>
+                        </div>
+
+                        <h6 class="fw-bold text-secondary mb-2 small">Rincian Biaya:</h6>
+                        <div class="px-2 small mb-3">
+                            <div class="d-flex justify-content-between text-muted"><span>Sewa Lapangan:</span> <span>Rp <%= biaya_lapangan.toLocaleString('id-ID') %></span></div>
+                            <% if(biaya_raket > 0) { %>
+                                <div class="d-flex justify-content-between text-muted"><span>Sewa Raket (Add-on):</span> <span>Rp <%= biaya_raket.toLocaleString('id-ID') %></span></div>
+                            <% } %>
+                            <% if(biaya_sepatu > 0) { %>
+                                <div class="d-flex justify-content-between text-muted"><span>Sewa Sepatu (Add-on):</span> <span>Rp <%= biaya_sepatu.toLocaleString('id-ID') %></span></div>
+                            <% } %>
+                            <% if(biaya_bola > 0) { %>
+                                <div class="d-flex justify-content-between text-muted"><span>Beli Bola Padel (Add-on):</span> <span>Rp <%= biaya_bola.toLocaleString('id-ID') %></span></div>
+                            <% } %>
+                        </div>
+
+                        <hr>
+                        <div class="d-flex justify-content-between fs-5 fw-bold text-success">
+                            <span>Total Bayar:</span>
+                            <span>Rp <%= grand_total.toLocaleString('id-ID') %></span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 no-print text-center">
+                        <button onclick="window.print()" class="btn btn-outline-secondary btn-sm">Cetak Struk</button>
+                        <a href="/" class="btn btn-success btn-sm">Kembali ke Beranda</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

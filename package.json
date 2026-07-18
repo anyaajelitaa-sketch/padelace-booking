@@ -1,0 +1,17 @@
+{
+  "name": "padel-booking-system",
+  "version": "1.0.0",
+  "description": "Sistem Booking Lapangan Padel untuk UAS Pemrograman Web 2",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.20.2",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "mysql2": "^3.9.7"
+  }
+}
